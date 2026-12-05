@@ -51,8 +51,8 @@ NEUROSYM.a2ml, or PLAYBOOK.a2ml in the repository root.
 [cols=",",options="header",]
 |===
 |Banned |Use Instead
-|TypeScript |AffineScript (new application code; permitted only where AffineScript cannot reach)
-|ReScript |AffineScript
+|TypeScript |AffineScript
+|Node.js / yarn |Bun (then Deno, then pnpm)
 |Go |Rust
 |Python |Julia / Rust
 |Nix |Guix
