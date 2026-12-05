@@ -58,17 +58,10 @@ NEUROSYM.a2ml, or PLAYBOOK.a2ml in the repository root.
 |Nix |Guix
 |===
 
-JavaScript uses one `+package.json+`, with Bun first, then Deno, pnpm and npm
-(last resort). `+js-runtimes regen+` writes `+bun.lock+`, `+deno.lock+`, and
-`+pnpm-lock.yaml+`. npm keeps no tracked lockfile; do not commit
-`+package-lock.json+`.
-
-A package with no dependencies (including dev, optional, and peer
-dependencies), no bundle list, and no workspace (including a sibling
-`+pnpm-workspace.yaml+`) needs none of the three locks. For such a package,
-`+js-runtimes regen+` removes any of the three locks it finds, and
-`+js-runtimes check+` rejects the package if any remain
-(`+standards/3-practice/LANGUAGE-POLICY.adoc+` §1.3–§1.4).
+JavaScript runs on Bun first, then Deno, pnpm and npm (last resort), from one
+`+package.json+` that carries every runtime's lock, all written by `+js-runtimes regen+`
+(`+standards/3-practice/LANGUAGE-POLICY.adoc+` §1.3–§1.4). Bun and Deno are not
+banned; `+package-lock.json+` stays refused. A zero-dependency package carries no lock at all (§1.4).
 
 === Container Standard
 
