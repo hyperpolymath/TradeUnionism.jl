@@ -45,15 +45,16 @@ that can do the job:
 2. **Deno** — permitted (tier 2). Deno 2 reads the same `package.json` and runs
    its scripts with `deno task`.
 3. **pnpm** — tier 3.
-4. **npm** — last resort. Permitted, never preferred. npm writes `package-lock.json` by default, but that
-   file stays refused: `js-runtimes regen` writes the locks, not npm.
+4. **npm** — last resort. Permitted without a tracked lockfile. The Bun, Deno,
+   and pnpm locks do not govern npm installs. Do not commit `package-lock.json`.
 
 **One manifest, every runtime** (owner ruling 2026-10-14, `LANGUAGE-POLICY.adoc`
-§1.3–§1.4). `package.json` is the only manifest and carries every runtime's lock:
-`bun.lock`, `deno.lock` and `pnpm-lock.yaml`. `js-runtimes regen` is the only
-writer; run it after every change to `package.json`,
-including `npm install`. Governance checks each runtime against its
-lock. A zero-dependency package (no dependencies, no workspace) carries no lock at all (§1.4). The ruling supersedes the 2026-08-26 one that removed Deno.
+§1.3–§1.4). `package.json` is the only manifest. `js-runtimes regen` is the only
+writer of `bun.lock`, `deno.lock`, and `pnpm-lock.yaml`; run it after every
+change to the manifest.
+`js-runtimes check` validates the corresponding lock for Bun, Deno, or pnpm.
+A package with no dependencies, bundle list, or workspace carries none of
+these locks (§1.4). The ruling supersedes the 2026-08-26 one that removed Deno.
 
 **TypeScript is not the language for new application code — AffineScript is.**
 `LANGUAGE-POLICY.adoc` §1.2, ruled 2026-08-25, separates two questions the older
@@ -62,6 +63,11 @@ the *language* target is AffineScript. TypeScript is permitted only where
 AffineScript cannot reach — the same narrow, transitional carve-out JavaScript
 holds for MCP protocol glue and runtime APIs. ReScript remains banned; its
 migration destination is AffineScript.
+
+For a file that qualifies for this carve-out and is outside the shared
+TypeScript gate's built-in allowlist, add its exact repo-relative path
+(for example, `src/runtime.ts`) on its own line in the root
+`.governance-allowlist`.
 
 ## Banned Languages
 
